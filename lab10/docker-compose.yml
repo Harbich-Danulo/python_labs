@@ -1,0 +1,25 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sport-results:1.0.0
+    container_name: sport-results-api
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: "Sports Results Management API"
+      ENVIRONMENT: "production"
+      LOG_LEVEL: "INFO"
+      DATABASE_URL: "sqlite:////app/data/sports.db"
+    volumes:
+      - sports_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  sports_data:
